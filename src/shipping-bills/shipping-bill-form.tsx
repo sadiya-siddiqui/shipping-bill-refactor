@@ -4,8 +4,11 @@ import schemeCodes from '@/data/scheme-codes'
 import { stateOptions } from '@/data/states'
 import { Trades } from '@/data/trade-agrements'
 import { cargoOptions, contractTypes, paymentTypes, priceInclusionTypes, sealTypes, weightUnits } from '@/data/types'
+
+
 import { BranchDialog, PartyDialog } from './party-dialogs'
 import { routes } from '@/shared/route-paths'
+import { SectionHeading } from './form/components/section-heading'
 import { s, useFieldArray, useForm } from 'core/form'
 import { Form, SubmitButton } from 'core/form/components'
 import { navigate, useParams } from 'core/routing'
@@ -121,15 +124,6 @@ const portOptions = ports.map((port) => ({ value: port.code, label: `${port.name
 
 const currencyOptions = ['USD', 'EUR', 'INR', 'AED', 'GBP', 'SGD'].map((value) => ({ value, label: value }))
 const dateType = 'date' as 'text'
-
-function SectionHeading({ title, description }: { title: string; description?: string }) {
-  return (
-    <div className="mb-4">
-      <h2 className="text-base font-semibold text-gray-950">{title}</h2>
-      {description && <p className="mt-1 text-sm text-gray-500">{description}</p>}
-    </div>
-  )
-}
 
 function Advanced({
   title,
